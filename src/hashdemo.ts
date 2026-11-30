@@ -4,20 +4,11 @@ import { shake256 } from '@noble/hashes/sha3.js';
 /**
  * Observable comparison of the two EdDSA hash regimes.
  *
- * EdDSA derives both the secret scalar and the per-signature nonce prefix by
- * hashing the private seed once and splitting the digest in half:
- *
- *   - Ed25519 (RFC 8032 §5.1.5) hashes the 32-byte seed with SHA-512 (a
- *     FIXED 64-byte output). Bytes 0..31 -> clamped scalar, bytes 32..63 -> prefix.
- *   - Ed448  (RFC 8032 §5.2.5) hashes the 57-byte seed with SHAKE256, an
- *     eXtendable-Output Function. It is squeezed to 114 bytes (2 * 57).
- *     Bytes 0..56 -> pruned scalar, bytes 57..113 -> prefix.
- *
- * SHA-512 cannot produce 114 bytes: its output length is fixed. SHAKE256 can be
- * squeezed to *any* length, which is exactly why Ed448's larger field needs it.
- * These are the real hashes — nothing here is faked. We deliberately do NOT run
- * the field reduction that turns these bytes into the final curve scalar; the
- * point is to show the raw hash split that the higher-level `sign` uses.
+ * RFC 8032 §§5.1.5–5.1.6 and §§5.2.5–5.2.6 split each expanded seed
+ * into raw scalar input and a secret prefix. Ed25519 uses 64 SHA-512 bytes;
+ * Ed448 requests 114 SHAKE256 bytes. The signing algorithm prunes and
+ * interprets the first half as a scalar. It uses the prefix and message to
+ * derive the nonce. This module returns the raw digest and both halves.
  */
 
 export interface HashSplit {

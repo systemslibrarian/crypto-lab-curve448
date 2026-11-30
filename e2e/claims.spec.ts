@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { expect, test, type Page } from '@playwright/test';
 
 /**
@@ -438,8 +439,8 @@ test('the seed expansion panel is internally consistent and hashes what it shows
       digest: grabInt(t, /(?:fixed|squeezed to) (\d+) bytes/, 'the digest length'),
       seedLen: grabInt(t, /seed \((\d+) B\)/, 'the seed length'),
       seedHex: grab(t, /seed \(\d+ B\): (\S+)/, 'the seed hex'),
-      scalar: grabInt(t, /scalar half \((\d+) B\)/, 'the scalar-half length'),
-      prefix: grabInt(t, /nonce prefix \((\d+) B\)/, 'the prefix-half length'),
+      scalar: grabInt(t, /unpruned scalar input \((\d+) B\)/, 'the scalar-half length'),
+      prefix: grabInt(t, /secret prefix \((\d+) B\)/, 'the prefix-half length'),
     };
   };
 
@@ -466,6 +467,21 @@ test('the seed expansion panel is internally consistent and hashes what it shows
   expect(shake.seedHex).toBe(shortHexOf(seed, 8));
   expect(sha.seedHex).toBe(shortHexOf(seed.slice(0, sha.seedLen * 2), 8));
   expect(sha.seedHex).not.toBe(shake.seedHex);
+
+  const seedBytes = Buffer.from(seed, 'hex');
+  const references = [
+    createHash('sha512').update(seedBytes.subarray(0, 32)).digest(),
+    createHash('shake256', { outputLength: 114 }).update(seedBytes).digest(),
+  ];
+  for (const [index, digest] of references.entries()) {
+    const midpoint = digest.length / 2;
+    const card = cards.nth(index);
+    await expect(card).toContainText(shortHexOf(digest.subarray(0, midpoint).toString('hex'), 8));
+    await expect(card).toContainText(shortHexOf(digest.subarray(midpoint).toString('hex'), 8));
+  }
+  await expect(page.getByText('computational Diffie–Hellman problem', { exact: true })).toBeVisible();
+  await page.locator('#btn-ed-keygen').click();
+  await expect(cards).toHaveCount(0);
 });
 
 test('domain separation rejects exactly the off-diagonal, for contexts you choose', async ({

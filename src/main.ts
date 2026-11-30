@@ -140,7 +140,7 @@ Binary shape (448 bits, MSB first):
             <label for="toy-k" class="toybox-klabel">scalar <strong>k</strong> = <span id="toy-k-val" class="toybox-kval">1</span></label>
             <input id="toy-k" type="range" min="1" max="28" value="1" step="1" />
             <p class="toybox-eq" id="toy-eq" aria-live="polite">1·G = (1, 11)</p>
-            <p class="toybox-hint">Every distinct k lands on a different point. To read k back from just the point — the <abbr class="gloss" title="Elliptic-Curve Discrete Logarithm Problem: given P = k·G, recover k. Trivial on this 29-point toy; ≈2^224 work on Curve448.">ECDLP</abbr> — you'd have to try them one by one. Trivial with 29 points; hopeless with 2<sup>446</sup>.</p>
+            <p class="toybox-hint">The displayed values of k land on different points. Finding k from k·G is the <abbr class="gloss" title="Elliptic-Curve Discrete Logarithm Problem: given P = k·G, find k.">elliptic-curve discrete logarithm problem</abbr>. On this 29-point toy, trying the slider values is enough. The real curve’s much larger group makes even the best known classical general-purpose methods impractical.</p>
             <p class="toybox-link mono" id="toy-real">real X448 public A (448-bit, same idea): <span id="toy-real-hex">—</span></p>
           </div>
         </div>
@@ -221,7 +221,7 @@ Binary shape (448 bits, MSB first):
       <p id="dh-status" class="status" role="status" aria-live="polite"></p>
       <article class="card scenario">
         <h3>Surveillance Scenario</h3>
-        <p>Eve sees only A and B. Recovering (ab)·G from public points requires solving the <abbr class="gloss" title="Elliptic-Curve Discrete Logarithm Problem: given public point P = k·G, recover the secret scalar k. No efficient classical algorithm is known.">ECDLP</abbr> at roughly 2^224 work on Curve448 — the same wall Alice and Bob leaned on to keep their scalars private.</p>
+        <p>Eve sees only the public values A and B. Computing (ab)·G from them is the <abbr class="gloss" title="Computational Diffie–Hellman: given a·G and b·G, compute (ab)·G.">computational Diffie–Hellman problem</abbr>. Finding either private scalar by solving a discrete logarithm would suffice. The security assumption here is that computing the shared value from the public inputs is infeasible.</p>
       </article>
     </section>
 
@@ -254,8 +254,8 @@ Binary shape (448 bits, MSB first):
       </div>
 
       <article class="card hashcmp">
-        <h3>Seed → hash → (scalar, nonce): why SHAKE256, not SHA-512</h3>
-        <p>Both curves derive the secret scalar <em>and</em> the per-signature nonce prefix by hashing the seed once and splitting the digest in half. Ed25519 uses SHA-512, whose output is a <strong>fixed</strong> 64 bytes. Ed448's field is bigger, so it needs 114 bytes — and SHA-512 simply cannot produce that. SHAKE256 is an <abbr class="gloss" title="eXtendable-Output Function: a hash you can squeeze to any output length from one sponge state.">XOF</abbr>: you squeeze it to whatever length you ask for. Below is the <strong>real</strong> hash of the current seed under each regime.</p>
+        <h3>Seed expansion · scalar input and secret prefix</h3>
+        <p>Ed25519 uses SHA-512 to expand a 32-byte seed into 64 bytes. Ed448 uses <abbr class="gloss" title="eXtendable-Output Function: a hash that produces the requested output length.">SHAKE256</abbr> to expand a 57-byte seed into 114 bytes. Each scheme prunes the first half before interpreting it as a secret scalar. The second half is a secret prefix used with the message to derive each signing nonce. The comparison shows the two raw hash halves.</p>
         <div class="actions inline">
           <button type="button" id="btn-hashcmp">Expand this seed with both hashes</button>
         </div>
@@ -733,6 +733,7 @@ for (const input of [edMessage, edContext]) {
 
 document.querySelector<HTMLButtonElement>('#btn-ed-keygen')?.addEventListener('click', () => {
   edState = generateEd448KeyPair();
+  document.querySelector('#hashcmp-out')?.replaceChildren();
   latestSignature = new Uint8Array(0);
   renderEdState('Generated fresh 57-byte seed and 57-byte public key.', true);
 });
@@ -836,8 +837,8 @@ function renderHashSplit(split: HashSplit, seed: Uint8Array): string {
         <span class="hashcmp-len">${lenNote}</span>
       </div>
       <p class="mono">seed (${split.seedLen} B): ${shortHex(seed, 8)}</p>
-      <p class="mono">scalar half (${split.scalarHalf.length} B): ${shortHex(split.scalarHalf, 8)}</p>
-      <p class="mono">nonce prefix (${split.prefixHalf.length} B): ${shortHex(split.prefixHalf, 8)}</p>
+      <p class="mono">unpruned scalar input (${split.scalarHalf.length} B): ${shortHex(split.scalarHalf, 8)}</p>
+      <p class="mono">secret prefix (${split.prefixHalf.length} B): ${shortHex(split.prefixHalf, 8)}</p>
     </div>`;
 }
 
@@ -853,7 +854,7 @@ document.querySelector<HTMLButtonElement>('#btn-hashcmp')?.addEventListener('cli
   out.innerHTML = `
     ${renderHashSplit(sha, ed25519Seed)}
     ${renderHashSplit(shake, edState.privateKey)}
-    <p class="hashcmp-foot">Same idea, two hashes: split the digest into (secret scalar, nonce prefix). SHA-512's 64 bytes can't cover Ed448's 114-byte need — only the XOF stretches that far. These are real digests computed just now in your browser.</p>`;
+    <p class="hashcmp-foot">These raw halves come from the seeds shown above. Pruning the first half and deriving a message-specific nonce are later steps described in <a href="https://www.rfc-editor.org/rfc/rfc8032.html#section-5.2.6">RFC 8032</a>.</p>`;
 });
 
 // ---- Exhibit 3c: domain separation made visible ----------------------------
