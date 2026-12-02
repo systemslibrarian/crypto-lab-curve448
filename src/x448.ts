@@ -4,6 +4,7 @@ import { clampX448Scalar, CURVE448 } from './params';
 export interface X448KeyPair {
   privateKey: Uint8Array;
   publicKey: Uint8Array;
+  inputEdgeBytes: readonly [number, number];
 }
 
 function decodeScalar(input: Uint8Array): Uint8Array {
@@ -24,7 +25,7 @@ export function generateKeyPair(): X448KeyPair {
   const raw = crypto.getRandomValues(new Uint8Array(CURVE448.privateKeyBytes));
   const privateKey = decodeScalar(raw);
   const publicKey = nobleX448.getPublicKey(privateKey);
-  return { privateKey, publicKey };
+  return { privateKey, publicKey, inputEdgeBytes: [raw[0], raw[raw.length - 1]] };
 }
 
 export function computeSharedSecret(

@@ -24,7 +24,7 @@ The X448 exchange illustrates computational Diffie–Hellman ([RFC 7748 §6.2](h
 Six interactive exhibits:
 
 1. **Why Curve448?** — the security-margin rationale and the Goldilocks prime, headed by a log-scale work-factor visual that compares the rounded classical security tiers. The ratio 2^96 comes from their exponents, 224 and 128.
-2. **X448 Diffie-Hellman Live** — starts with an interactive toy-curve visualizer (drag the scalar and watch k·G hop between points on a small illustrative curve, with the real 448-bit public key shown alongside), then a "Diffie-Hellman in 10 seconds" primer, an animated wire step that sends the real public points across the channel on **Run Handshake**, and a "you compute / they compute" panel — gated behind the crossing — deriving a·B = b·A = ab·G; revealing the private scalars opens a live bit-grid that flips the exact RFC 7748 clamping bits. Motion respects `prefers-reduced-motion`.
+2. **X448 Diffie-Hellman Live** — starts with an interactive toy-curve visualizer (drag the scalar and watch k·G hop between points on a small illustrative curve, with the real 448-bit public key shown alongside), then a "Diffie-Hellman in 10 seconds" primer, an animated wire step that sends the real public points across the channel on **Run Handshake**, and a "you compute / they compute" panel — gated behind the crossing — deriving a·B = b·A = ab·G; revealing the private scalars opens a live bit-grid that compares the actual first and last random input bytes with the clamped scalar bytes. Bits already set to the required values stay unchanged. Motion respects `prefers-reduced-motion`.
 3. **Ed448 Signatures** — sign / verify / tamper (verification uses the displayed message and exact UTF-8 context), a live "seed expansion into unpruned scalar input and a secret prefix" comparison of SHA-512 vs SHAKE256, and a guided domain-separation demo that signs one message under two contexts and cross-checks them. Identical contexts reproduce the same signature. Contexts may contain up to 255 UTF-8 bytes, including spaces.
 4. **Curve25519 vs Curve448** — behind "Show me the numbers": a live side-by-side comparison with averaged in-browser benchmarks, with the trade-off rows (114-byte vs 64-byte signatures, slower timings) highlighted as "the price of the margin."
 5. **Verified Against the RFCs** — behind "Show the proof": recomputes the RFC 7748 §5.2 and RFC 8032 §7.4 test vectors in your browser on every load.
@@ -35,7 +35,7 @@ Light and dark themes are both fully supported.
 ## What Can Go Wrong
 
 - Curve448 is still vulnerable to Shor's algorithm on a sufficiently large quantum computer, just like Curve25519. This is classical security, not post-quantum security.
-- X448 scalar clamping is mandatory per RFC 7748. Skipping clamping can reintroduce subgroup and validation hazards.
+- RFC 7748 §5 specifies X448 scalar decoding: clear the two low bits of the first byte and set the top bit of the last byte. The demo exchanges self-generated peer values. Peer validation and side-channel assurance require separate evidence.
 - Ed448 uses SHAKE256, not SHA-512. Porting Ed25519 code naively to Ed448 often fails RFC vectors for this reason.
 - Ed448 signatures are 114 bytes; protocols hard-coded for 64-byte signatures will break.
 - Ed448 context is domain separation: same message with different contexts yields different valid signatures.

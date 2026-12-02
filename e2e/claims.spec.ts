@@ -204,6 +204,17 @@ test('the wire packet and the toy-curve callout show the same real public key', 
 });
 
 test('the clamping bit-grid matches the scalar actually in use', async ({ page }) => {
+  await page.addInitScript(() => {
+    const random = crypto.getRandomValues.bind(crypto);
+    crypto.getRandomValues = (array) => {
+      const result = random(array);
+      if (result instanceof Uint8Array && result.length === 56) {
+        result[0] = 0xa2;
+        result[55] = 0x81;
+      }
+      return result;
+    };
+  });
   await page.goto('.');
   await expect(page.locator('#alice-priv')).toHaveText(/^█+$/);
   await expect(page.locator('#clampbox')).toBeHidden();
@@ -230,7 +241,9 @@ test('the clamping bit-grid matches the scalar actually in use', async ({ page }
   expect(lead).toContain('three specific bits, in two bytes');
   expect(lead).toContain('set the two least significant bits of the first byte to 0');
   expect(lead).toContain('the most significant bit of the last byte to 1');
-  expect(lead).not.toContain('two specific bits before');
+  expect(lead).toContain('A bit already set to its required value stays the same');
+  await expect(page.locator('#bitgrid-low')).toHaveAccessibleName('Low byte: 10100010 before clamping, 10100000 after clamping');
+  await expect(page.locator('#bitgrid-high')).toHaveAccessibleName('High byte: 10000001 before clamping, 10000001 after clamping');
 
   // The grid animates from the pre-clamp bits; wait for the settled cells.
   await expect(page.locator('#bitgrid-low .bit.clamped')).toHaveCount(2);
@@ -242,7 +255,7 @@ test('the clamping bit-grid matches the scalar actually in use', async ({ page }
   expect(lowBits).toBe(lowByte.toString(2).padStart(8, '0'));
   expect(highBits).toBe(highByte.toString(2).padStart(8, '0'));
 
-  // ...and the two cells the caption promises change are the clamped ones.
+  // The three designated cells show the values required by RFC 7748.
   const lowClamped = await page.locator('#bitgrid-low .bit.clamped').allTextContents();
   expect(lowClamped).toEqual(['0', '0']);
   expect(await page.locator('#bitgrid-high .bit.clamped').allTextContents()).toEqual(['1']);

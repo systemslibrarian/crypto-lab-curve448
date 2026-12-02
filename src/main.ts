@@ -105,7 +105,7 @@ app.innerHTML = `
       <div class="grid two">
         <article class="card">
           <h3>Security Margin</h3>
-          <p>Curve25519 gives 128-bit classical security. Curve448 raises that to 224-bit for long-lived archives and larger safety margins.</p>
+          <p>The conventional rounded classical tiers are 128 bits for Curve25519 and 224 bits for Curve448. These exponents describe scale. Actual costs depend on the method and cost model.</p>
           <pre>2^128 ≈ 3.4 × 10^38
 2^224 ≈ 2.7 × 10^67
 Ratio of nominal work factors: 2^96</pre>
@@ -202,7 +202,7 @@ Binary shape (448 bits, MSB first):
 
       <article class="card clampbox" id="clampbox" hidden>
         <h3>What clamping actually does to the bits</h3>
-        <p class="clampbox-lead">RFC 7748 doesn't use your random 56 bytes as-is. It <strong>clamps</strong> three specific bits, in two bytes, before the scalar is ever used: RFC 7748 says to "set the two least significant bits of the first byte to 0, and the most significant bit of the last byte to 1". Here are the two bytes that change in Alice's scalar — each cell is one bit, low bit on the right.</p>
+        <p class="clampbox-lead">RFC 7748 doesn't use your random 56 bytes as-is. It <strong>clamps</strong> three specific bits, in two bytes, before the scalar is ever used: RFC 7748 says to "set the two least significant bits of the first byte to 0, and the most significant bit of the last byte to 1". These are the actual first and last input bytes for Alice’s teaching key. A bit already set to its required value stays the same.</p>
         <div class="clampbox-rows">
           <div class="clampbox-row">
             <span class="clampbox-name">low byte (byte 0)</span>
@@ -215,7 +215,7 @@ Binary shape (448 bits, MSB first):
             <span class="clampbox-effect">top bit → <strong>1</strong></span>
           </div>
         </div>
-        <p class="clampbox-caption" id="clampbox-caption">Clearing the two low bits makes the X448 scalar a multiple of four. Setting its top bit fixes its bit length at 448. These RFC 7748 decoding rules do not establish constant-time execution in JavaScript.</p>
+        <p class="clampbox-caption" id="clampbox-caption">Clearing the two low bits makes the X448 scalar a multiple of four. Setting its top bit fixes its bit length at 448. These RFC 7748 decoding rules do not establish constant-time execution in JavaScript. This handshake uses only locally generated peer values.</p>
       </article>
 
       <p id="dh-status" class="status" role="status" aria-live="polite"></p>
@@ -434,71 +434,43 @@ function renderHandshake(): void {
   if (revealDhPrivate) renderClampGrid();
 }
 
-/**
- * Render the low and high bytes of Alice's scalar as 8-cell bit grids, then
- * (unless reduced motion) flip the two low bits to 0 and the top bit to 1 so
- * the learner watches clamping happen instead of reading about it. The clamped
- * value shown is the *actual* scalar in use; we reconstruct the pre-clamp bits
- * only for the low/high bytes to show what changed.
- */
+/** Show the input bytes and the resulting scalar bytes for the current teaching key. */
 function renderClampGrid(): void {
   const low = document.querySelector<HTMLDivElement>('#bitgrid-low');
   const high = document.querySelector<HTMLDivElement>('#bitgrid-high');
   if (!low || !high) return;
 
-  const key = latestHandshake.alice.privateKey;
-  const clampedLow = key[0]; // already has bits 0,1 cleared
-  const clampedHigh = key[key.length - 1]; // already has bit 7 set
-
-  // Build a cell row from a byte, bit 7 (MSB) on the left. `changed` marks the
-  // clamp-affected bit positions so they can animate.
-  const buildRow = (
-    el: HTMLDivElement,
-    byteVal: number,
-    changedBits: number[],
-    finalBits: Record<number, number>,
-  ) => {
-    el.innerHTML = '';
+  const { privateKey, inputEdgeBytes } = latestHandshake.alice;
+  const affected: Array<{ cell: HTMLSpanElement; target: number }> = [];
+  function buildRow(el: HTMLDivElement, label: string, before: number, after: number, mask: number): void {
+    el.replaceChildren();
+    const bits = (byte: number) => byte.toString(2).padStart(8, '0');
+    el.setAttribute('aria-label', `${label}: ${bits(before)} before clamping, ${bits(after)} after clamping`);
     for (let bit = 7; bit >= 0; bit -= 1) {
       const cell = document.createElement('span');
-      cell.className = 'bit';
-      const val = (byteVal >> bit) & 1;
+      const value = (before >> bit) & 1;
+      cell.className = value ? 'bit on' : 'bit off';
       cell.dataset.bit = String(bit);
-      if (changedBits.includes(bit)) {
-        // Start from the "pre-clamp" appearance, then animate to final.
-        const pre = finalBits[bit] === 0 ? 1 : 0;
-        cell.textContent = String(pre);
-        cell.classList.add(pre ? 'on' : 'off', 'will-clamp');
-      } else {
-        cell.textContent = String(val);
-        cell.classList.add(val ? 'on' : 'off');
+      cell.textContent = String(value);
+      if ((mask >> bit) & 1) {
+        cell.classList.add('will-clamp');
+        affected.push({ cell, target: (after >> bit) & 1 });
       }
       el.appendChild(cell);
     }
-  };
+  }
 
-  buildRow(low, clampedLow, [0, 1], { 0: 0, 1: 0 });
-  buildRow(high, clampedHigh, [7], { 7: 1 });
-
-  const settle = (el: HTMLDivElement, finalBits: Record<number, number>) => {
-    el.querySelectorAll<HTMLElement>('.will-clamp').forEach((cell) => {
-      const bit = Number(cell.dataset.bit);
-      const target = finalBits[bit];
+  buildRow(low, 'Low byte', inputEdgeBytes[0], privateKey[0], 0x03);
+  buildRow(high, 'High byte', inputEdgeBytes[1], privateKey[privateKey.length - 1], 0x80);
+  function settle(): void {
+    for (const { cell, target } of affected) {
       cell.textContent = String(target);
       cell.classList.remove('on', 'off');
       cell.classList.add(target ? 'on' : 'off', 'clamped');
-    });
-  };
-
-  if (prefersReducedMotion()) {
-    settle(low, { 0: 0, 1: 0 });
-    settle(high, { 7: 1 });
-  } else {
-    window.setTimeout(() => {
-      settle(low, { 0: 0, 1: 0 });
-      settle(high, { 7: 1 });
-    }, 450);
+    }
   }
+  if (prefersReducedMotion()) settle();
+  else window.setTimeout(settle, 450);
 }
 
 /** Reveal the mechanism panel (the ab·G payoff) once a handshake has crossed. */
