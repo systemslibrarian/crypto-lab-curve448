@@ -1,5 +1,6 @@
 import { ed25519, x25519 } from '@noble/curves/ed25519.js';
 import './style.css';
+import { curveStatusNoticeMarkup } from './curve-status-notice';
 import { bytesToHex, hexToBytes } from './params';
 import { computeSharedSecret, generateKeyPair, simulateHandshake } from './x448';
 import {
@@ -75,11 +76,11 @@ app.innerHTML = `
         </div>
         <aside class="cl-hero-why" aria-label="Why it matters">
           <span class="cl-hero-why-label">WHY IT MATTERS</span>
-          <p class="cl-hero-why-text">Curve448 is the 224-bit security tier — the higher-assurance ECC choice for long-lived keys. That margin isn't free: clamping, SHAKE256, and larger, slower keys are the price of trading Curve25519's speed for headroom.</p>
+          <p class="cl-hero-why-text">Curve448's nominal classical target is 224 bits under its security assumptions. Larger keys and signatures let us explore that design trade-off. A target is not a guarantee for long-lived data, and current migration policy needs a separate check.</p>
         </aside>
       </header>
       <div class="security-scale" role="group" aria-labelledby="sec-scale-label">
-        <p id="sec-scale-label" class="security-scale-label">Rounded classical security tiers on a <strong>log scale</strong>. One step represents a factor of ten in nominal work.</p>
+        <p id="sec-scale-label" class="security-scale-label">Rounded classical security targets on a <strong>log scale</strong>. One step represents a factor of ten in nominal work under the model; this is not a current security guarantee.</p>
         <div class="security-scale-row">
           <span class="security-scale-tier c25519">Curve25519</span>
           <div class="security-scale-track" aria-hidden="true">
@@ -100,12 +101,18 @@ app.innerHTML = `
       </div>
     </div>
 
+    <section class="panel curve-status-notice" id="curve-status-2026-12" aria-labelledby="curve-status-heading">
+      <button type="button" id="curve-status-dismiss">Dismiss curve status notice</button>
+      ${curveStatusNoticeMarkup}
+    </section>
+
     <section class="panel reveal" style="--stagger: 1" id="exhibit-1">
       <h2>Exhibit 1: Why Curve448?</h2>
+      <p><strong>OFFICIAL ACTION:</strong> NSA's December inventory covers X448 as ECDH outside the P-384/P-521 exceptions, and separately covers Ed448 as EdDSA. Chrome's announced CA-key restriction concerns P-256, not X448 or Ed448. <strong>NOT NAMED:</strong> X448 and Ed448 are not named in the EF BN254 warning or the AI labs' joint statement. That absence is not a security guarantee. See the <a href="https://github.com/systemslibrarian/crypto-lab/blob/main/docs/curve-status-2026-12.md">dated sources and scope</a>.</p>
       <div class="grid two">
         <article class="card">
           <h3>Security Margin</h3>
-          <p>The conventional rounded classical tiers are 128 bits for Curve25519 and 224 bits for Curve448. These exponents describe scale. Actual costs depend on the method and cost model.</p>
+          <p>The conventional rounded classical targets are 128 bits for Curve25519 and 224 bits for Curve448. These exponents describe scale under the assumed model. They do not certify present security. Actual costs depend on the method and cost model.</p>
           <pre>2^128 ≈ 3.4 × 10^38
 2^224 ≈ 2.7 × 10^67
 Ratio of nominal work factors: 2^96</pre>
@@ -125,7 +132,7 @@ Binary shape (448 bits, MSB first):
       <h2>Exhibit 2: X448 Diffie-Hellman Live</h2>
       <article class="card primer">
         <h3>Diffie-Hellman in 10 seconds</h3>
-        <p>Alice and Bob want a shared secret but can only talk over a wire everyone can read. Each picks a private number and multiplies the public base point <strong>G</strong> by it to get a public point they can safely publish. The trick: point multiplication <em>commutes</em>. Alice takes <strong>her</strong> secret times <strong>Bob's</strong> public point; Bob takes <strong>his</strong> secret times <strong>Alice's</strong> public point — and both land on the exact same point <strong>ab·G</strong>. An eavesdropper who sees only the two public points can't get there.</p>
+        <p>Alice and Bob want a shared secret but can only talk over a wire everyone can read. Each picks a private number and multiplies the public base point <strong>G</strong> by it to get a public point to send. The trick: point multiplication <em>commutes</em>. Alice takes <strong>her</strong> secret times <strong>Bob's</strong> public point; Bob takes <strong>his</strong> secret times <strong>Alice's</strong> public point — and both land on the exact same point <strong>ab·G</strong>. The security assumption is that an eavesdropper cannot feasibly compute that shared point from the public points. Matching results demonstrate the algebra, not that the assumption holds.</p>
       </article>
 
       <article class="card toybox">
@@ -140,7 +147,7 @@ Binary shape (448 bits, MSB first):
             <label for="toy-k" class="toybox-klabel">scalar <strong>k</strong> = <span id="toy-k-val" class="toybox-kval">1</span></label>
             <input id="toy-k" type="range" min="1" max="28" value="1" step="1" />
             <p class="toybox-eq" id="toy-eq" aria-live="polite">1·G = (1, 11)</p>
-            <p class="toybox-hint">The displayed values of k land on different points. Finding k from k·G is the <abbr class="gloss" title="Elliptic-Curve Discrete Logarithm Problem: given P = k·G, find k.">elliptic-curve discrete logarithm problem</abbr>. On this 29-point toy, trying the slider values is enough. The real curve’s much larger group makes even the best known classical general-purpose methods impractical.</p>
+            <p class="toybox-hint">The displayed values of k land on different points. Finding k from k·G is the <abbr class="gloss" title="Elliptic-Curve Discrete Logarithm Problem: given P = k·G, find k.">elliptic-curve discrete logarithm problem</abbr>. On this 29-point toy, trying the slider values is enough. The real curve’s much larger group raises the cost of generic methods. That comparison alone does not rule out specialized weaknesses.</p>
             <p class="toybox-link mono" id="toy-real">real X448 public A (448-bit, same idea): <span id="toy-real-hex">—</span></p>
           </div>
         </div>
@@ -290,7 +297,7 @@ Binary shape (448 bits, MSB first):
         <span class="disclosure-icon" aria-hidden="true">▸</span> Show me the numbers
       </button>
       <div class="accordion" id="disclose-4" hidden>
-        <p class="disclosure-lead">The point of this table is one row: the margin isn't free. Everything Curve448 buys in security it pays for in bigger keys, bigger signatures, and slower operations. The <span class="tradeoff-key">highlighted rows</span> are where that price shows up.</p>
+        <p class="disclosure-lead">Compare nominal classical targets with key sizes, signature sizes, and measured operations. The targets assume the underlying mathematical problems remain hard. The <span class="tradeoff-key">highlighted rows</span> show the performance and size costs; they do not establish present security.</p>
         <div class="actions"><button type="button" id="btn-compare-curves">Generate Live Comparison</button></div>
         <div class="table-wrap" tabindex="0" role="region" aria-label="Live curve comparison table">
           <table>
@@ -301,7 +308,7 @@ Binary shape (448 bits, MSB first):
             <tbody id="compare-body"></tbody>
           </table>
         </div>
-        <p class="tradeoff-callout"><strong>The price of the margin:</strong> a 114-byte Ed448 signature is ~1.8× the size of Ed25519's 64 bytes, and every operation runs slower. That is the trade you make for jumping from 128-bit to 224-bit security.</p>
+        <p class="tradeoff-callout"><strong>The price of the margin:</strong> a 114-byte Ed448 signature is ~1.8× the size of Ed25519's 64 bytes, and every operation runs slower. Those are costs associated with the nominal 128-bit and 224-bit classical targets, not evidence of a security guarantee.</p>
       </div>
     </section>
 
@@ -324,12 +331,12 @@ Binary shape (448 bits, MSB first):
       <div class="accordion" id="disclose-6" hidden>
       <div class="grid two">
         <article class="card">
-          <h3>Decision Tree</h3>
+          <h3>Compare requirements</h3>
           <ul>
-            <li>Short-lived data (&lt;10 years): Curve25519/Ed25519</li>
-            <li>Need post-quantum: neither; use ML-KEM + ML-DSA</li>
-            <li>Need 192+ classical security: Curve448/Ed448</li>
-            <li>Mobile performance constraints: Curve25519</li>
+            <li>Data lifetime alone does not establish which curve meets a security requirement.</li>
+            <li>Post-quantum migration: neither curve alone provides post-quantum protection. Chrome recommends hybrid X25519MLKEM768 for key agreement; authentication needs its own migration plan.</li>
+            <li>Classical target: compare the nominal tiers under their assumptions, then check current policy and cryptanalysis.</li>
+            <li>Performance: use the measured timings and key sizes here as observations from this browser.</li>
           </ul>
         </article>
         <article class="card">
@@ -344,6 +351,15 @@ Binary shape (448 bits, MSB first):
       <p class="cross-links">Cross-links: curve-lens, x3dh-wire, ed25519-forge, ratchet-wire, hybrid-wire, quantum-vault-kpqc, dilithium-seal.</p>
       </div>
     </section>
+    <section class="panel" id="further-reading" aria-labelledby="further-reading-heading">
+      <h2 id="further-reading-heading">Further reading</h2>
+      <ul>
+        <li><a href="https://github.com/systemslibrarian/crypto-lab/blob/main/docs/curve-status-2026-12.md">Curve status · Dec 2026 — shared dated notice and source links</a>.</li>
+        <li><a href="https://www.rfc-editor.org/rfc/rfc7748.html#section-7">RFC 7748 §7</a> — the original design rationale and classical security targets.</li>
+        <li><a href="https://www.rfc-editor.org/rfc/rfc8032.html">RFC 8032</a> — Ed25519 and Ed448 signature specifications.</li>
+        <li><a href="https://blog.google/security/keeping-https-connections-safe-in-chrome/">Chrome's December announcement</a> — CA-key scope and hybrid key agreement recommendation.</li>
+      </ul>
+    </section>
   </main>
 <footer style="margin-top:3rem;padding:2rem 1rem;border-top:1px solid rgba(128,128,128,.25);text-align:center;font-size:.85rem;line-height:1.9;font-family:ui-monospace,Menlo,Consolas,monospace">
   <div><strong>Related demos:</strong> <a href="https://systemslibrarian.github.io/crypto-lab-curve-lens/">curve-lens</a> &middot; <a href="https://systemslibrarian.github.io/crypto-lab-ed25519-forge/">ed25519-forge</a> &middot; <a href="https://systemslibrarian.github.io/crypto-lab-key-exchange/">key-exchange</a> &middot; <a href="https://systemslibrarian.github.io/crypto-lab-ssh-handshake/">ssh-handshake</a></div>
@@ -351,6 +367,17 @@ Binary shape (448 bits, MSB first):
   <div style="margin-top:.75rem;color:var(--muted)">&ldquo;So whether you eat or drink or whatever you do, do it all for the glory of God.&rdquo; &mdash; 1 Corinthians 10:31</div>
 </footer>
 `;
+
+// Dismiss for this page view; the permanent source link stays in Further reading.
+document.querySelector<HTMLButtonElement>('#curve-status-dismiss')?.addEventListener('click', () => {
+  const notice = document.querySelector<HTMLElement>('#curve-status-2026-12');
+  if (notice) notice.hidden = true;
+  const nextHeading = document.querySelector<HTMLElement>('#exhibit-1 h2');
+  if (nextHeading) {
+    nextHeading.tabIndex = -1;
+    nextHeading.focus();
+  }
+});
 
 const primeValueEl = document.querySelector<HTMLParagraphElement>('#prime-value');
 if (primeValueEl) {
