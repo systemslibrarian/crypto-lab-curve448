@@ -334,7 +334,7 @@ Binary shape (448 bits, MSB first):
           <h3>Compare requirements</h3>
           <ul>
             <li>Data lifetime alone does not establish which curve meets a security requirement.</li>
-            <li>Post-quantum migration: quantum computers already exist. A much larger, fault-tolerant machine could threaten both curves. Neither curve alone provides post-quantum protection. Chrome recommends hybrid X25519MLKEM768 for key agreement; authentication needs its own migration plan.</li>
+            <li>Post-quantum migration: quantum computers already exist. A fault-tolerant machine can still be too small or slow to compromise real keys. That practical capability would mark Q-Day for the affected curve. Neither curve alone provides post-quantum protection. Chrome recommends hybrid X25519MLKEM768 for key agreement; authentication needs its own migration plan.</li>
             <li>Classical target: compare the nominal tiers under their assumptions, then check current policy and cryptanalysis.</li>
             <li>Performance: use the measured timings and key sizes here as observations from this browser.</li>
           </ul>

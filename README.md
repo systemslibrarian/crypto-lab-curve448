@@ -51,7 +51,7 @@ Light and dark themes are both fully supported.
 
 ## What Can Go Wrong
 
-- Classical target figures depend on assumptions; they do not rule out specialized weaknesses or certify present security. Curve448 and Curve25519 also face Shor's algorithm on a sufficiently large quantum computer, so neither alone provides post-quantum protection.
+- Classical target figures depend on assumptions; they do not rule out specialized weaknesses or certify present security. Curve448 and Curve25519 also face Shor's algorithm on a sufficiently large quantum computer, so neither alone provides post-quantum protection. Fault tolerance helps control errors. Q-Day for either curve would also require the scale and speed to compromise real keys in practice.
 - **OFFICIAL ACTION:** NSA's December inventory covers X448 as ECDH outside its P-384/P-521 exceptions and separately covers Ed448 as EdDSA. Chrome's P-256 CA-key rule has a different scope. **NOT NAMED:** X448 and Ed448 are not named in the EF BN254 warning or the AI labs' joint statement; that is not a security guarantee. [Dated sources and scope](https://github.com/systemslibrarian/crypto-lab/blob/main/docs/curve-status-2026-12.md).
 - RFC 7748 §5 specifies X448 scalar decoding: clear the two low bits of the first byte and set the top bit of the last byte. The demo exchanges self-generated peer values. Peer validation and side-channel assurance require separate evidence.
 - Ed448 uses SHAKE256, not SHA-512. Porting Ed25519 code naively to Ed448 often fails RFC vectors for this reason.
