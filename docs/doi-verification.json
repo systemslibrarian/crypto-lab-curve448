@@ -1,0 +1,40 @@
+{
+  "checkedUtc": "2026-12-21T00:35:59.890351+00:00",
+  "scope": "Bibliographic DOI, edition, byline and catalog-identity checks for two existing normative interface references. No new scientific reading credit or hardness/accuracy assessment; full rollout tracks remain unchanged.",
+  "catalog": "https://docs.google.com/spreadsheets/d/1vHIyL88IBZHCdwqUG6-ilhVkJpnoqcpyl6CZCqxT-kM/edit",
+  "records": [
+    {
+      "catalogId": "CL18696",
+      "catalogRowAtCheck": 43729,
+      "doi": "10.17487/RFC7748",
+      "crossrefDoi": "10.17487/rfc7748",
+      "title": "Elliptic Curves for Security",
+      "authors": [
+        "A. Langley",
+        "M. Hamburg",
+        "S. Turner"
+      ],
+      "year": 2016,
+      "publisher": "RFC Editor",
+      "crossrefPages": null,
+      "officialSource": "https://www.rfc-editor.org/info/rfc7748",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC7748"
+    },
+    {
+      "catalogId": "CL18623",
+      "catalogRowAtCheck": 43656,
+      "doi": "10.17487/RFC8032",
+      "crossrefDoi": "10.17487/rfc8032",
+      "title": "Edwards-Curve Digital Signature Algorithm (EdDSA)",
+      "authors": [
+        "S. Josefsson",
+        "I. Liusvaara"
+      ],
+      "year": 2017,
+      "publisher": "RFC Editor",
+      "crossrefPages": null,
+      "officialSource": "https://www.rfc-editor.org/info/rfc8032",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC8032"
+    }
+  ]
+}

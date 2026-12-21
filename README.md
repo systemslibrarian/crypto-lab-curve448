@@ -78,9 +78,14 @@ npm run dev
 
 ## Further reading
 
+The section is visible outside `<main>`, before the footer. DOI metadata and Master
+Catalog identities were checked on **21 December 2026 UTC**. This bibliographic update
+does not claim a new scientific reading or full Accuracy pass; see the
+[verification record](docs/doi-verification.json).
+
 - [Curve status · Dec 2026 — shared dated notice and source links](https://github.com/systemslibrarian/crypto-lab/blob/main/docs/curve-status-2026-12.md).
-- [RFC 7748 §7](https://www.rfc-editor.org/rfc/rfc7748.html#section-7) — original design rationale and nominal classical targets.
-- [RFC 8032](https://www.rfc-editor.org/rfc/rfc8032.html) — Ed25519 and Ed448 specifications.
+- **X448 exchange:** A. Langley, M. Hamburg and S. Turner. *Elliptic Curves for Security*. RFC 7748, RFC Editor, 2016. [doi:10.17487/RFC7748](https://doi.org/10.17487/RFC7748). Catalog CL18696. The specification supports the handshake panel; [§7](https://www.rfc-editor.org/rfc/rfc7748.html#section-7) retains the design-rationale reference.
+- **Ed448 signatures:** S. Josefsson and I. Liusvaara. *Edwards-Curve Digital Signature Algorithm (EdDSA)*. RFC 8032, RFC Editor, 2017. [doi:10.17487/RFC8032](https://doi.org/10.17487/RFC8032). Catalog CL18623. Defines the algorithms used by the signing and comparison panels.
 - [Chrome's December announcement](https://blog.google/security/keeping-https-connections-safe-in-chrome/) — CA-key scope and hybrid key agreement recommendation.
 
 **Policy and advisory copy reviewed 12 December 2026.** The earlier standards review remains dated to its actual review.
