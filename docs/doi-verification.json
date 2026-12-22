@@ -1,7 +1,7 @@
 {
-  "checkedUtc": "2026-12-21T00:35:59.890351+00:00",
+  "checkedUtc": "2026-12-22T02:13:42.457050+00:00",
   "scope": "Bibliographic DOI, edition, byline and catalog-identity checks for two existing normative interface references. No new scientific reading credit or hardness/accuracy assessment; full rollout tracks remain unchanged.",
-  "catalog": "https://docs.google.com/spreadsheets/d/1vHIyL88IBZHCdwqUG6-ilhVkJpnoqcpyl6CZCqxT-kM/edit",
+  "catalog": "Master Catalog; dated work identities and row positions recorded in catalogSelection.",
   "records": [
     {
       "catalogId": "CL18696",
@@ -35,6 +35,105 @@
       "crossrefPages": null,
       "officialSource": "https://www.rfc-editor.org/info/rfc8032",
       "crossrefSource": "https://api.crossref.org/works/10.17487/RFC8032"
+    },
+    {
+      "doi": "10.6028/NIST.FIPS.186-5",
+      "crossrefDoi": "10.6028/nist.fips.186-5",
+      "title": "Digital Signature Standard (DSS)",
+      "authors": [
+        "National Institute of Standards and Technology (US)"
+      ],
+      "editors": [],
+      "year": 2023,
+      "publisher": "National Institute of Standards and Technology (U.S.)",
+      "citation": "National Institute of Standards and Technology (US). Digital Signature Standard (DSS). FIPS 186-5, NIST, 2023.",
+      "officialSource": "https://csrc.nist.gov/pubs/fips/186-5/final",
+      "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.FIPS.186-5",
+      "catalogId": "CL11487",
+      "catalogRowAtCheck": 35053,
+      "catalogIdentityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+      "checkedUtc": "2026-12-22T02:13:42.456563+00:00",
+      "errataSource": "https://csrc.nist.gov/pubs/fips/186-5/final"
+    },
+    {
+      "doi": "10.6028/NIST.SP.800-186",
+      "crossrefDoi": "10.6028/nist.sp.800-186",
+      "title": "Recommendations for Discrete Logarithm-based Cryptography: Elliptic Curve Domain Parameters",
+      "authors": [
+        "Lily Chen",
+        "Dustin Moody",
+        "Andrew Regenscheid",
+        "Angela Robinson",
+        "Karen Randall"
+      ],
+      "editors": [],
+      "year": 2023,
+      "publisher": "National Institute of Standards and Technology",
+      "citation": "Lily Chen, Dustin Moody, Andrew Regenscheid, Angela Robinson, Karen Randall. Recommendations for Discrete Logarithm-based Cryptography: Elliptic Curve Domain Parameters. NIST SP 800-186, 2023.",
+      "officialSource": "https://csrc.nist.gov/pubs/sp/800/186/final",
+      "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.SP.800-186",
+      "catalogId": "CL18993",
+      "catalogRowAtCheck": 44026,
+      "catalogIdentityStatus": "Current Master Catalog DOI matched to the separately verified published edition; catalog/preprint byte equivalence is not inferred.",
+      "checkedUtc": "2026-12-22T02:13:42.457018+00:00",
+      "errataSource": "https://csrc.nist.gov/pubs/sp/800/186/final"
     }
-  ]
+  ],
+  "enrichmentScope": "Minimum-four current catalog work selection for construction and secure implementation. Existing template citation rows and policy links retained; added citation copy checked independently and every DOI checked across the full section. Scientific, policy, accuracy and corpus review states unchanged.",
+  "addedReadingRecords": [
+    {
+      "label": "EdDSA signature standard",
+      "citation": "National Institute of Standards and Technology (US). Digital Signature Standard (DSS). FIPS 186-5, NIST, 2023.",
+      "doi": "10.6028/NIST.FIPS.186-5",
+      "catalogId": "CL11487",
+      "checkedUtc": "2026-12-22",
+      "note": "Section 7 specifies EdDSA within NIST’s digital-signature standard. Read it alongside RFC 8032 for Ed448’s exact algorithms and encodings; the browser demonstration is a teaching implementation."
+    },
+    {
+      "label": "Ed448 domain parameters",
+      "citation": "Lily Chen, Dustin Moody, Andrew Regenscheid, Angela Robinson, Karen Randall. Recommendations for Discrete Logarithm-based Cryptography: Elliptic Curve Domain Parameters. NIST SP 800-186, 2023.",
+      "doi": "10.6028/NIST.SP.800-186",
+      "catalogId": "CL18993",
+      "checkedUtc": "2026-12-22",
+      "note": "The authoritative parameter and representation reference for the Ed448 curve. RFC 7748 separately defines the X448 Montgomery function, and RFC 8032 supplies the signature rules."
+    }
+  ],
+  "catalogSelection": {
+    "checkedUtc": "2026-12-22T02:13:42.457053+00:00",
+    "method": "Direct fit to existing constructions and implementation components; original publications and normative standards preferred. Existing citation copy retained. No new scientific review credit.",
+    "records": [
+      {
+        "doi": "10.17487/RFC7748",
+        "catalogId": "CL18696",
+        "catalogRowAtCheck": 43729,
+        "catalogReviewStatusAtCheck": "Read",
+        "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+        "selectionReason": "The defining X448 function and interoperability specification used by the exchange panel."
+      },
+      {
+        "doi": "10.17487/RFC8032",
+        "catalogId": "CL18623",
+        "catalogRowAtCheck": 43656,
+        "catalogReviewStatusAtCheck": "Not reviewed",
+        "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+        "selectionReason": "The defining Ed448 signature and encoding specification used by the signing panel."
+      },
+      {
+        "doi": "10.6028/NIST.FIPS.186-5",
+        "catalogId": "CL11487",
+        "catalogRowAtCheck": 35053,
+        "catalogReviewStatusAtCheck": "Not reviewed",
+        "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+        "selectionReason": "Section 7 specifies EdDSA within NIST’s digital-signature standard. Read it alongside RFC 8032 for Ed448’s exact algorithms and encodings; the browser demonstration is a teaching implementation."
+      },
+      {
+        "doi": "10.6028/NIST.SP.800-186",
+        "catalogId": "CL18993",
+        "catalogRowAtCheck": 44026,
+        "catalogReviewStatusAtCheck": "Not reviewed",
+        "identityStatus": "Current Master Catalog DOI matched to the separately verified published edition; catalog/preprint byte equivalence is not inferred.",
+        "selectionReason": "The authoritative parameter and representation reference for the Ed448 curve. RFC 7748 separately defines the X448 Montgomery function, and RFC 8032 supplies the signature rules."
+      }
+    ]
+  }
 }

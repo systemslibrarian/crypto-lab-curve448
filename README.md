@@ -86,6 +86,11 @@ does not claim a new scientific reading or full Accuracy pass; see the
 - [Curve status · Dec 2026 — shared dated notice and source links](https://github.com/systemslibrarian/crypto-lab/blob/main/docs/curve-status-2026-12.md).
 - **X448 exchange:** A. Langley, M. Hamburg and S. Turner. *Elliptic Curves for Security*. RFC 7748, RFC Editor, 2016. [doi:10.17487/RFC7748](https://doi.org/10.17487/RFC7748). Catalog CL18696. The specification supports the handshake panel; [§7](https://www.rfc-editor.org/rfc/rfc7748.html#section-7) retains the design-rationale reference.
 - **Ed448 signatures:** S. Josefsson and I. Liusvaara. *Edwards-Curve Digital Signature Algorithm (EdDSA)*. RFC 8032, RFC Editor, 2017. [doi:10.17487/RFC8032](https://doi.org/10.17487/RFC8032). Catalog CL18623. Defines the algorithms used by the signing and comparison panels.
+
+- **EdDSA signature standard.** National Institute of Standards and Technology (US). Digital Signature Standard (DSS). FIPS 186-5, NIST, 2023. [doi:10.6028/NIST.FIPS.186-5](https://doi.org/10.6028/NIST.FIPS.186-5). Section 7 specifies EdDSA within NIST’s digital-signature standard. Read it alongside RFC 8032 for Ed448’s exact algorithms and encodings; the browser demonstration is a teaching implementation.
+- **Ed448 domain parameters.** Lily Chen, Dustin Moody, Andrew Regenscheid, Angela Robinson, Karen Randall. Recommendations for Discrete Logarithm-based Cryptography: Elliptic Curve Domain Parameters. NIST SP 800-186, 2023. [doi:10.6028/NIST.SP.800-186](https://doi.org/10.6028/NIST.SP.800-186). The authoritative parameter and representation reference for the Ed448 curve. RFC 7748 separately defines the X448 Montgomery function, and RFC 8032 supplies the signature rules.
+
+Additional catalog selections checked on **22 December 2026 UTC**. Earlier scientific and policy review dates remain unchanged.
 - [Chrome's December announcement](https://blog.google/security/keeping-https-connections-safe-in-chrome/) — CA-key scope and hybrid key agreement recommendation.
 
 **Policy and advisory copy reviewed 12 December 2026.** The earlier standards review remains dated to its actual review.
