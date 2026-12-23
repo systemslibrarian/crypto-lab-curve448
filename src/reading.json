@@ -48,7 +48,7 @@
     "doi": "10.1090/S0025-5718-1978-0491431-9",
     "catalogId": "CL18614",
     "checkedUtc": "2026-12-23",
-    "note": "The rho method computes a discrete logarithm with no stored tables in about the square root of the group size. That square-root cost is the generic attack behind the nominal classical targets in Exhibit 1: for Curve448's group of about 2^446 points it is about 2^223 operations, the 224-bit tier. Exhibit 2's 29-point toy curve shows the same problem small enough to solve by trying every k."
+    "note": "Introduces the rho method, which computes a discrete logarithm modulo a prime p with no stored tables in about p^(1/2) operations, and the kangaroo method for a logarithm known to lie in an interval. The same square-root cost, carried over to an elliptic-curve group, is the generic attack behind the nominal classical targets in Exhibit 1: for Curve448's group of about 2^446 points it is about 2^223 operations, the 224-bit tier. Exhibit 2's 29-point toy curve shows the same problem small enough to solve by trying every k."
   },
   {
     "label": "Small-subgroup and invalid-curve attacks",
