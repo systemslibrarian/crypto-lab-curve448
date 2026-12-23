@@ -66,19 +66,36 @@ function bench(label: string, fn: () => void, iterations = 12): string {
 app.innerHTML = `
   <main class="lab-shell">
     <a class="skip-link" href="#exhibit-1">Skip to exhibits</a>
-    <div class="vault-hero reveal">
-      <p class="verse">"Whether therefore ye eat, or drink, or whatsoever ye do, do all to the glory of God."<br />1 Corinthians 10:31</p>
-      <header class="cl-hero">
-        <div class="cl-hero-main">
-          <h1 class="cl-hero-title">Curve448 / Ed448</h1>
-          <p class="cl-hero-sub">X448 ECDH · Ed448 · RFC 7748 / 8032</p>
-          <p class="cl-hero-desc">Run a live X448 Diffie-Hellman handshake and Ed448 sign/verify, then compare key sizes, signatures, and timings head-to-head against Curve25519/Ed25519 — with the RFC test vectors recomputed in your browser.</p>
-        </div>
-        <aside class="cl-hero-why" aria-label="Why it matters">
-          <span class="cl-hero-why-label">WHY IT MATTERS</span>
-          <p class="cl-hero-why-text">Curve448's nominal classical target is 224 bits under its security assumptions. Larger keys and signatures let us explore that design trade-off. A target is not a guarantee for long-lived data, and current migration policy needs a separate check.</p>
-        </aside>
-      </header>
+    <header class="cl-hero reveal">
+      <div class="cl-hero-main">
+        <h1 class="cl-hero-title">Curve448 / Ed448</h1>
+        <p class="cl-hero-sub">X448 ECDH · Ed448 · RFC 7748 / 8032</p>
+        <p class="cl-hero-desc">Run a live X448 Diffie-Hellman handshake and Ed448 sign/verify, then compare key sizes, signatures, and timings head-to-head against Curve25519/Ed25519 — with the RFC test vectors recomputed in your browser.</p>
+      </div>
+      <aside class="cl-hero-why" aria-label="Why it matters">
+        <span class="cl-hero-why-label">WHY IT MATTERS</span>
+        <p class="cl-hero-why-text">Curve448's nominal classical target is 224 bits under its security assumptions. Larger keys and signatures let us explore that design trade-off. A target is not a guarantee for long-lived data, and current migration policy needs a separate check.</p>
+      </aside>
+    </header>
+
+    <nav class="exhibit-strip" aria-label="Exhibits">
+      <ol role="list">
+        <li><a class="exhibit-strip-item" href="#exhibit-1"><span class="exhibit-strip-num" aria-hidden="true">01</span> Why Curve448?</a></li>
+        <li><a class="exhibit-strip-item" href="#exhibit-2"><span class="exhibit-strip-num" aria-hidden="true">02</span> X448 Diffie-Hellman Live</a></li>
+        <li><a class="exhibit-strip-item" href="#exhibit-3"><span class="exhibit-strip-num" aria-hidden="true">03</span> Ed448 Signatures</a></li>
+        <li><a class="exhibit-strip-item" href="#exhibit-4"><span class="exhibit-strip-num" aria-hidden="true">04</span> Curve25519 vs Curve448</a></li>
+        <li><a class="exhibit-strip-item" href="#exhibit-5"><span class="exhibit-strip-num" aria-hidden="true">05</span> Verified Against the RFCs</a></li>
+        <li><a class="exhibit-strip-item" href="#exhibit-6"><span class="exhibit-strip-num" aria-hidden="true">06</span> When to Use Which</a></li>
+      </ol>
+    </nav>
+
+    <section class="panel curve-status-notice" id="curve-status-2026-12" aria-labelledby="curve-status-heading">
+      <button type="button" id="curve-status-dismiss">Dismiss curve status notice</button>
+      ${curveStatusNoticeMarkup}
+    </section>
+
+    <section class="panel reveal" style="--stagger: 1" id="exhibit-1">
+      <h2>Exhibit 1: Why Curve448?</h2>
       <div class="security-scale" role="group" aria-labelledby="sec-scale-label">
         <p id="sec-scale-label" class="security-scale-label">Rounded classical security targets on a <strong>log scale</strong>. One step represents a factor of ten in nominal work under the model; this is not a current security guarantee.</p>
         <div class="security-scale-row">
@@ -99,15 +116,6 @@ app.innerHTML = `
         </div>
         <p class="security-scale-anchor">Dividing the two nominal work factors gives 2<sup>96</sup> (≈ 8 × 10<sup>28</sup>). This ratio follows from the rounded tier labels. Actual cost depends on the algorithm, hardware and how work is counted.</p>
       </div>
-    </div>
-
-    <section class="panel curve-status-notice" id="curve-status-2026-12" aria-labelledby="curve-status-heading">
-      <button type="button" id="curve-status-dismiss">Dismiss curve status notice</button>
-      ${curveStatusNoticeMarkup}
-    </section>
-
-    <section class="panel reveal" style="--stagger: 1" id="exhibit-1">
-      <h2>Exhibit 1: Why Curve448?</h2>
       <p><strong>OFFICIAL ACTION:</strong> NSA's December inventory covers X448 as ECDH outside the P-384/P-521 exceptions, and separately covers Ed448 as EdDSA. Chrome's announced CA-key restriction concerns P-256, not X448 or Ed448. <strong>NOT NAMED:</strong> X448 and Ed448 are not named in the EF BN254 warning or the AI labs' joint statement. That absence is not a security guarantee. See the <a href="https://github.com/systemslibrarian/crypto-lab/blob/main/docs/curve-status-2026-12.md">dated sources and scope</a>.</p>
       <div class="grid two">
         <article class="card">
@@ -364,6 +372,33 @@ document.querySelector<HTMLButtonElement>('#curve-status-dismiss')?.addEventList
     nextHeading.focus();
   }
 });
+
+/**
+ * The exhibit strip is a jump menu: each link scrolls to its exhibit, whose
+ * scroll-margin-top clears the sticky top bar. While the page scrolls, the
+ * link of the exhibit being read carries aria-current="true", which the strip
+ * underlines in the accent.
+ */
+function setupExhibitStrip(): void {
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.exhibit-strip-item'));
+  const targets = links.map((link) => document.getElementById((link.getAttribute('href') ?? '').slice(1)));
+  if (links.length === 0 || targets.some((t) => !t)) return;
+  const mark = (): void => {
+    let current = 0;
+    targets.forEach((t, i) => {
+      if (t && t.getBoundingClientRect().top <= 120) current = i;
+    });
+    links.forEach((link, i) => {
+      if (i === current) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    });
+  };
+  mark();
+  window.addEventListener('scroll', mark, { passive: true });
+  window.addEventListener('resize', mark);
+}
+
+setupExhibitStrip();
 
 const primeValueEl = document.querySelector<HTMLParagraphElement>('#prime-value');
 if (primeValueEl) {

@@ -76,6 +76,15 @@ npm install
 npm run dev
 ```
 
+## Development
+
+```bash
+npm install      # install dependencies
+npm run dev      # start the Vite dev server
+npm test         # run the Vitest suite (crypto vectors + DOM smoke tests)
+npm run build    # type-check and produce the production bundle in dist/
+```
+
 ## Further reading
 
 <!-- BEGIN GENERATED FURTHER READING -->
@@ -109,15 +118,6 @@ The page and this list share `src/reading.json`; run `npm run reading:write` aft
 - [SSH Handshake](https://systemslibrarian.github.io/crypto-lab-ssh-handshake/)
 
 <!-- END GENERATED RELATED DEMOS -->
-
-## Development
-
-```bash
-npm install      # install dependencies
-npm run dev      # start the Vite dev server
-npm test         # run the Vitest suite (crypto vectors + DOM smoke tests)
-npm run build    # type-check and produce the production bundle in dist/
-```
 
 ---
 
