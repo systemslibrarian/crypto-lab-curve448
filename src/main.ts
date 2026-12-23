@@ -352,23 +352,6 @@ Binary shape (448 bits, MSB first):
       </div>
     </section>
   </main>
-    <section class="panel" id="further-reading" aria-labelledby="further-reading-heading">
-      <h2 id="further-reading-heading">Further reading</h2>
-      <p>These RFCs define the key-exchange and signature methods used in the demo.</p>
-      <ul role="list">
-        <li><a href="https://github.com/systemslibrarian/crypto-lab/blob/main/docs/curve-status-2026-12.md">Curve status · Dec 2026 — shared dated notice and source links</a>.</li>
-        <li role="listitem" data-paper-id="CL18696"><strong>X448 exchange.</strong> A. Langley, M. Hamburg and S. Turner. <cite>Elliptic Curves for Security</cite>. RFC 7748, RFC Editor, 2016. <a href="https://doi.org/10.17487/RFC7748">doi:10.17487/RFC7748</a>. The exchange specification supports the handshake panel; <a href="https://www.rfc-editor.org/rfc/rfc7748.html#section-7">§7</a> gives the original design rationale and classical security targets.</li>
-        <li role="listitem" data-paper-id="CL18623"><strong>Ed448 signatures.</strong> S. Josefsson and I. Liusvaara. <cite>Edwards-Curve Digital Signature Algorithm (EdDSA)</cite>. RFC 8032, RFC Editor, 2017. <a href="https://doi.org/10.17487/RFC8032">doi:10.17487/RFC8032</a>. Defines the Ed25519 and Ed448 signature algorithms used by the comparison and signing panels.</li>
-        <li><a href="https://blog.google/security/keeping-https-connections-safe-in-chrome/">Chrome's December announcement</a> — CA-key scope and hybrid key agreement recommendation.</li>
-        <li role="listitem" data-reading-added="minimum-four" data-paper-id="CL11487"><strong>EdDSA signature standard.</strong> National Institute of Standards and Technology (US). Digital Signature Standard (DSS). FIPS 186-5, NIST, 2023. <a href="https://doi.org/10.6028/NIST.FIPS.186-5" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.186-5</a>. Section 7 specifies EdDSA within NIST’s digital-signature standard. Read it alongside RFC 8032 for Ed448’s exact algorithms and encodings; the browser demonstration is a teaching implementation.</li>
-        <li role="listitem" data-reading-added="minimum-four" data-paper-id="CL18993"><strong>Ed448 domain parameters.</strong> Lily Chen, Dustin Moody, Andrew Regenscheid, Angela Robinson, Karen Randall. Recommendations for Discrete Logarithm-based Cryptography: Elliptic Curve Domain Parameters. NIST SP 800-186, 2023. <a href="https://doi.org/10.6028/NIST.SP.800-186" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.SP.800-186</a>. The authoritative parameter and representation reference for the Ed448 curve. RFC 7748 separately defines the X448 Montgomery function, and RFC 8032 supplies the signature rules.</li>
-      </ul>
-    </section>
-<footer style="margin-top:3rem;padding:2rem 1rem;border-top:1px solid rgba(128,128,128,.25);text-align:center;font-size:.85rem;line-height:1.9;font-family:ui-monospace,Menlo,Consolas,monospace">
-  <div><strong>Related demos:</strong> <a href="https://systemslibrarian.github.io/crypto-lab-curve-lens/">curve-lens</a> &middot; <a href="https://systemslibrarian.github.io/crypto-lab-ed25519-forge/">ed25519-forge</a> &middot; <a href="https://systemslibrarian.github.io/crypto-lab-key-exchange/">key-exchange</a> &middot; <a href="https://systemslibrarian.github.io/crypto-lab-ssh-handshake/">ssh-handshake</a></div>
-  <div style="margin-top:.5rem"><a href="https://github.com/systemslibrarian/crypto-lab-curve448">Source on GitHub</a> &middot; <a href="https://crypto-lab.systemslibrarian.dev/">More crypto-lab demos</a></div>
-  <div style="margin-top:.75rem;color:var(--muted)">&ldquo;So whether you eat or drink or whatever you do, do it all for the glory of God.&rdquo; &mdash; 1 Corinthians 10:31</div>
-</footer>
 `;
 
 // Dismiss for this page view; the permanent source link stays in Further reading.

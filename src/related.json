@@ -1,0 +1,8 @@
+[
+  { "id": "curve-lens", "title": "Curve Lens" },
+  { "id": "ed25519-forge", "title": "Ed25519 Forge" },
+  { "id": "twist-trap", "title": "Twist Trap" },
+  { "id": "log-forge", "title": "Log Forge" },
+  { "id": "key-exchange", "title": "Key Exchange" },
+  { "id": "ssh-handshake", "title": "SSH Handshake" }
+]

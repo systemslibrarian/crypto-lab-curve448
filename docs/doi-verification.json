@@ -77,6 +77,53 @@
       "catalogIdentityStatus": "Current Master Catalog DOI matched to the separately verified published edition; catalog/preprint byte equivalence is not inferred.",
       "checkedUtc": "2026-12-22T02:13:42.457018+00:00",
       "errataSource": "https://csrc.nist.gov/pubs/sp/800/186/final"
+    },
+    {
+      "doi": "10.1090/S0025-5718-1978-0491431-9",
+      "title": "Monte Carlo Methods for Index Computation (mod p)",
+      "authors": [
+        "John M. Pollard"
+      ],
+      "year": 1978,
+      "venue": "Mathematics of Computation 32(143), pp. 918-924",
+      "citation": "John M. Pollard. Monte Carlo Methods for Index Computation (mod p). Mathematics of Computation 32(143), 1978, pp. 918-924.",
+      "catalogId": "CL18614",
+      "catalogIdentityStatus": "DOI, title, year and first author match the Master Catalog row.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1090/S0025-5718-1978-0491431-9",
+      "abstractChecked": "OpenAlex abstract: a table-free method needing about p^(1/2) operations, plus the kangaroo method for an index in a known interval.",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.1109/CSF.2019.00013",
+      "title": "Prime, Order Please! Revisiting Small Subgroup and Invalid Curve Attacks on Protocols using Diffie-Hellman",
+      "authors": [
+        "Cas Cremers",
+        "Dennis Jackson"
+      ],
+      "year": 2019,
+      "venue": "2019 IEEE Computer Security Foundations Symposium (CSF)",
+      "publisher": "IEEE",
+      "citation": "Cas Cremers, Dennis Jackson. Prime, Order Please! Revisiting Small Subgroup and Invalid Curve Attacks on Protocols using Diffie-Hellman. 2019 IEEE Computer Security Foundations Symposium (CSF), IEEE, 2019.",
+      "catalogId": "CL279",
+      "catalogIdentityStatus": "Title, year and first author match the Master Catalog row, which records the ePrint 2019/526 version without a DOI; the published CSF 2019 DOI is cited.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/CSF.2019.00013",
+      "abstractChecked": "OpenAlex abstract: extends the symbolic Diffie-Hellman model to small-subgroup and invalid-curve attacks and their mitigations (excluding low-order elements, single-coordinate ladders, curve-equation checks), implemented in Tamarin, with a new attack on the Secure Scuttlebutt Gossip protocol.",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.1137/S0097539795293172",
+      "title": "Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer",
+      "authors": [
+        "Peter W. Shor"
+      ],
+      "year": 1997,
+      "venue": "SIAM Journal on Computing 26(5), pp. 1484-1509",
+      "citation": "Peter W. Shor. Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer. SIAM Journal on Computing 26(5), 1997, pp. 1484-1509.",
+      "catalogId": "ARX-quant-ph-9508027v2",
+      "catalogIdentityStatus": "DOI, title and first author match the Master Catalog row; the row is dated 1996 from the arXiv version, and OpenAlex dates the journal article 1997.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1137/S0097539795293172",
+      "abstractChecked": "OpenAlex abstract: efficient randomized algorithms for factoring and discrete logarithms on a hypothetical quantum computer, polynomial in the input size.",
+      "checkedUtc": "2026-12-23"
     }
   ],
   "enrichmentScope": "Minimum-four current catalog work selection for construction and secure implementation. Existing template citation rows and policy links retained; added citation copy checked independently and every DOI checked across the full section. Scientific, policy, accuracy and corpus review states unchanged.",
@@ -133,6 +180,23 @@
         "catalogReviewStatusAtCheck": "Not reviewed",
         "identityStatus": "Current Master Catalog DOI matched to the separately verified published edition; catalog/preprint byte equivalence is not inferred.",
         "selectionReason": "The authoritative parameter and representation reference for the Ed448 curve. RFC 7748 separately defines the X448 Montgomery function, and RFC 8032 supplies the signature rules."
+      }
+    ]
+  },
+  "researchPass": {
+    "checkedUtc": "2026-12-23",
+    "scope": "Research and attack papers added to Further reading: three DOI entries recorded above and one ePrint report without a DOI. Each was checked against OpenAlex (title, year and first author against the Master Catalog row) and its note kept to the OpenAlex abstract.",
+    "ePrintWithoutDoi": [
+      {
+        "title": "Ed448-Goldilocks, a new elliptic curve",
+        "authors": [
+          "Mike Hamburg"
+        ],
+        "year": 2015,
+        "officialSource": "https://eprint.iacr.org/2015/625",
+        "catalogId": "CL9788",
+        "metadataSource": "https://api.openalex.org/works?search=Ed448-Goldilocks%20a%20new%20elliptic%20curve",
+        "identityStatus": "OpenAlex lists the ePrint report (2015, Mike Hamburg, volume 2015, number 625) with no DOI; the Master Catalog row has none either."
       }
     ]
   }

@@ -78,28 +78,37 @@ npm run dev
 
 ## Further reading
 
-The section is visible outside `<main>`, before the footer. DOI metadata and Master
-Catalog identities were checked on **21 December 2026 UTC**. This bibliographic update
-does not claim a new scientific reading or full Accuracy pass; see the
-[verification record](docs/doi-verification.json).
+<!-- BEGIN GENERATED FURTHER READING -->
 
-- [Curve status · Dec 2026 — shared dated notice and source links](https://github.com/systemslibrarian/crypto-lab/blob/main/docs/curve-status-2026-12.md).
-- **X448 exchange:** A. Langley, M. Hamburg and S. Turner. *Elliptic Curves for Security*. RFC 7748, RFC Editor, 2016. [doi:10.17487/RFC7748](https://doi.org/10.17487/RFC7748). Catalog CL18696. The specification supports the handshake panel; [§7](https://www.rfc-editor.org/rfc/rfc7748.html#section-7) retains the design-rationale reference.
-- **Ed448 signatures:** S. Josefsson and I. Liusvaara. *Edwards-Curve Digital Signature Algorithm (EdDSA)*. RFC 8032, RFC Editor, 2017. [doi:10.17487/RFC8032](https://doi.org/10.17487/RFC8032). Catalog CL18623. Defines the algorithms used by the signing and comparison panels.
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
 
+- **Original Curve448 design paper.** Mike Hamburg. Ed448-Goldilocks, a new elliptic curve. Cryptology ePrint Archive, Paper 2015/625, 2015. [ePrint report](https://eprint.iacr.org/2015/625). Reports the design of Ed448-Goldilocks, a stronger curve than the common 128-bit-level ones that still performs well for its security level. It is the curve behind X448 and Ed448, and the source of the Goldilocks prime p = 2^448 - 2^224 - 1 in Exhibit 1.
+- **X448 exchange.** A. Langley, M. Hamburg and S. Turner. Elliptic Curves for Security. RFC 7748, RFC Editor, 2016. [doi:10.17487/RFC7748](https://doi.org/10.17487/RFC7748). The exchange specification supports the handshake panel; §7 gives the original design rationale and classical security targets.
+- **Ed448 signatures.** S. Josefsson and I. Liusvaara. Edwards-Curve Digital Signature Algorithm (EdDSA). RFC 8032, RFC Editor, 2017. [doi:10.17487/RFC8032](https://doi.org/10.17487/RFC8032). Defines the Ed25519 and Ed448 signature algorithms used by the comparison and signing panels.
 - **EdDSA signature standard.** National Institute of Standards and Technology (US). Digital Signature Standard (DSS). FIPS 186-5, NIST, 2023. [doi:10.6028/NIST.FIPS.186-5](https://doi.org/10.6028/NIST.FIPS.186-5). Section 7 specifies EdDSA within NIST’s digital-signature standard. Read it alongside RFC 8032 for Ed448’s exact algorithms and encodings; the browser demonstration is a teaching implementation.
 - **Ed448 domain parameters.** Lily Chen, Dustin Moody, Andrew Regenscheid, Angela Robinson, Karen Randall. Recommendations for Discrete Logarithm-based Cryptography: Elliptic Curve Domain Parameters. NIST SP 800-186, 2023. [doi:10.6028/NIST.SP.800-186](https://doi.org/10.6028/NIST.SP.800-186). The authoritative parameter and representation reference for the Ed448 curve. RFC 7748 separately defines the X448 Montgomery function, and RFC 8032 supplies the signature rules.
+- **Pollard's rho method for discrete logarithms.** John M. Pollard. Monte Carlo Methods for Index Computation (mod p). Mathematics of Computation 32(143), 1978, pp. 918-924. [doi:10.1090/S0025-5718-1978-0491431-9](https://doi.org/10.1090/S0025-5718-1978-0491431-9). The rho method computes a discrete logarithm with no stored tables in about the square root of the group size. That square-root cost is the generic attack behind the nominal classical targets in Exhibit 1: for Curve448's group of about 2^446 points it is about 2^223 operations, the 224-bit tier. Exhibit 2's 29-point toy curve shows the same problem small enough to solve by trying every k.
+- **Small-subgroup and invalid-curve attacks.** Cas Cremers, Dennis Jackson. Prime, Order Please! Revisiting Small Subgroup and Invalid Curve Attacks on Protocols using Diffie-Hellman. 2019 IEEE Computer Security Foundations Symposium (CSF), IEEE, 2019. [doi:10.1109/CSF.2019.00013](https://doi.org/10.1109/CSF.2019.00013). Extends the symbolic model of Diffie-Hellman groups to capture small-subgroup and invalid-curve-point attacks on protocols that were proven secure only for prime-order groups, together with mitigations such as excluding low-order elements and single-coordinate ladders, and finds a new attack on the Secure Scuttlebutt Gossip protocol. Curve448 has cofactor 4 and X448 works on u-coordinates alone: Exhibit 2's clamping makes every X448 scalar a multiple of four, and the demo leaves checks on a peer's public value to separate evidence.
+- **Quantum algorithm for discrete logarithms.** Peter W. Shor. Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer. SIAM Journal on Computing 26(5), 1997, pp. 1484-1509. [doi:10.1137/S0097539795293172](https://doi.org/10.1137/S0097539795293172). Gives polynomial-time algorithms for factoring and discrete logarithms on a quantum computer. It is why Exhibit 6 says neither Curve448 nor Curve25519 alone provides post-quantum protection, whatever its classical target.
+- **Curve status · Dec 2026.** Crypto Lab. Curve status · Dec 2026: shared dated notice and source links. Reviewed 12 December 2026. [Dated notice and sources](https://github.com/systemslibrarian/crypto-lab/blob/main/docs/curve-status-2026-12.md). The permanent home of the dismissible curve status notice on this page, with its dated official, reported and not-named entries and their sources.
+- **Chrome's December announcement.** Google Chrome. December 2026 announcement on the Google blog, 3 December 2026, clarified 11 December 2026. [Chrome announcement](https://blog.google/security/keeping-https-connections-safe-in-chrome/). CA-key scope and hybrid key agreement recommendation.
 
-Additional catalog selections checked on **22 December 2026 UTC**. Earlier scientific and policy review dates remain unchanged.
-- [Chrome's December announcement](https://blog.google/security/keeping-https-connections-safe-in-chrome/) — CA-key scope and hybrid key agreement recommendation.
+<!-- END GENERATED FURTHER READING -->
 
-**Policy and advisory copy reviewed 12 December 2026.** The earlier standards review remains dated to its actual review.
+The page and this list share `src/reading.json`; run `npm run reading:write` after editing it, and the build runs `npm run reading:check`. DOI metadata and Master Catalog identities were checked on 21, 22 and 23 December 2026 UTC; see the [verification record](docs/doi-verification.json). **Policy and advisory copy reviewed 12 December 2026.** The earlier standards review remains dated to its actual review.
 
-## Related Demos
-- [crypto-lab-curve-lens](https://systemslibrarian.github.io/crypto-lab-curve-lens/) — Curve25519 and P-256 ECDH, the curves Curve448 is benchmarked against.
-- [crypto-lab-ed25519-forge](https://systemslibrarian.github.io/crypto-lab-ed25519-forge/) — Ed25519/EdDSA, the SHA-512 sibling of the Ed448 signatures here.
-- [crypto-lab-key-exchange](https://systemslibrarian.github.io/crypto-lab-key-exchange/) — Diffie-Hellman, ECDH, and X25519 key agreement fundamentals.
-- [crypto-lab-ssh-handshake](https://systemslibrarian.github.io/crypto-lab-ssh-handshake/) — X25519 + Ed25519 in the SSH transport, an applied use of these curves.
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Curve Lens](https://systemslibrarian.github.io/crypto-lab-curve-lens/)
+- [Ed25519 Forge](https://systemslibrarian.github.io/crypto-lab-ed25519-forge/)
+- [Twist Trap](https://systemslibrarian.github.io/crypto-lab-twist-trap/)
+- [Log Forge](https://systemslibrarian.github.io/crypto-lab-log-forge/)
+- [Key Exchange](https://systemslibrarian.github.io/crypto-lab-key-exchange/)
+- [SSH Handshake](https://systemslibrarian.github.io/crypto-lab-ssh-handshake/)
+
+<!-- END GENERATED RELATED DEMOS -->
 
 ## Development
 

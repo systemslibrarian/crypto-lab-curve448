@@ -1,0 +1,91 @@
+[
+  {
+    "label": "Original Curve448 design paper",
+    "citation": "Mike Hamburg. Ed448-Goldilocks, a new elliptic curve. Cryptology ePrint Archive, Paper 2015/625, 2015.",
+    "doi": null,
+    "catalogId": "CL9788",
+    "checkedUtc": "2026-12-23",
+    "officialSource": "https://eprint.iacr.org/2015/625",
+    "linkLabel": "ePrint report",
+    "noDoiReason": "OpenAlex lists this ePrint report with no DOI, and the Master Catalog row has none; the official ePrint identifier is cited.",
+    "note": "Reports the design of Ed448-Goldilocks, a stronger curve than the common 128-bit-level ones that still performs well for its security level. It is the curve behind X448 and Ed448, and the source of the Goldilocks prime p = 2^448 - 2^224 - 1 in Exhibit 1."
+  },
+  {
+    "label": "X448 exchange",
+    "citation": "A. Langley, M. Hamburg and S. Turner. Elliptic Curves for Security. RFC 7748, RFC Editor, 2016.",
+    "doi": "10.17487/RFC7748",
+    "catalogId": "CL18696",
+    "checkedUtc": "2026-12-21",
+    "note": "The exchange specification supports the handshake panel; §7 gives the original design rationale and classical security targets."
+  },
+  {
+    "label": "Ed448 signatures",
+    "citation": "S. Josefsson and I. Liusvaara. Edwards-Curve Digital Signature Algorithm (EdDSA). RFC 8032, RFC Editor, 2017.",
+    "doi": "10.17487/RFC8032",
+    "catalogId": "CL18623",
+    "checkedUtc": "2026-12-21",
+    "note": "Defines the Ed25519 and Ed448 signature algorithms used by the comparison and signing panels."
+  },
+  {
+    "label": "EdDSA signature standard",
+    "citation": "National Institute of Standards and Technology (US). Digital Signature Standard (DSS). FIPS 186-5, NIST, 2023.",
+    "doi": "10.6028/NIST.FIPS.186-5",
+    "catalogId": "CL11487",
+    "checkedUtc": "2026-12-22",
+    "note": "Section 7 specifies EdDSA within NIST’s digital-signature standard. Read it alongside RFC 8032 for Ed448’s exact algorithms and encodings; the browser demonstration is a teaching implementation."
+  },
+  {
+    "label": "Ed448 domain parameters",
+    "citation": "Lily Chen, Dustin Moody, Andrew Regenscheid, Angela Robinson, Karen Randall. Recommendations for Discrete Logarithm-based Cryptography: Elliptic Curve Domain Parameters. NIST SP 800-186, 2023.",
+    "doi": "10.6028/NIST.SP.800-186",
+    "catalogId": "CL18993",
+    "checkedUtc": "2026-12-22",
+    "note": "The authoritative parameter and representation reference for the Ed448 curve. RFC 7748 separately defines the X448 Montgomery function, and RFC 8032 supplies the signature rules."
+  },
+  {
+    "label": "Pollard's rho method for discrete logarithms",
+    "citation": "John M. Pollard. Monte Carlo Methods for Index Computation (mod p). Mathematics of Computation 32(143), 1978, pp. 918-924.",
+    "doi": "10.1090/S0025-5718-1978-0491431-9",
+    "catalogId": "CL18614",
+    "checkedUtc": "2026-12-23",
+    "note": "The rho method computes a discrete logarithm with no stored tables in about the square root of the group size. That square-root cost is the generic attack behind the nominal classical targets in Exhibit 1: for Curve448's group of about 2^446 points it is about 2^223 operations, the 224-bit tier. Exhibit 2's 29-point toy curve shows the same problem small enough to solve by trying every k."
+  },
+  {
+    "label": "Small-subgroup and invalid-curve attacks",
+    "citation": "Cas Cremers, Dennis Jackson. Prime, Order Please! Revisiting Small Subgroup and Invalid Curve Attacks on Protocols using Diffie-Hellman. 2019 IEEE Computer Security Foundations Symposium (CSF), IEEE, 2019.",
+    "doi": "10.1109/CSF.2019.00013",
+    "catalogId": "CL279",
+    "checkedUtc": "2026-12-23",
+    "note": "Extends the symbolic model of Diffie-Hellman groups to capture small-subgroup and invalid-curve-point attacks on protocols that were proven secure only for prime-order groups, together with mitigations such as excluding low-order elements and single-coordinate ladders, and finds a new attack on the Secure Scuttlebutt Gossip protocol. Curve448 has cofactor 4 and X448 works on u-coordinates alone: Exhibit 2's clamping makes every X448 scalar a multiple of four, and the demo leaves checks on a peer's public value to separate evidence."
+  },
+  {
+    "label": "Quantum algorithm for discrete logarithms",
+    "citation": "Peter W. Shor. Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer. SIAM Journal on Computing 26(5), 1997, pp. 1484-1509.",
+    "doi": "10.1137/S0097539795293172",
+    "catalogId": "ARX-quant-ph-9508027v2",
+    "checkedUtc": "2026-12-23",
+    "note": "Gives polynomial-time algorithms for factoring and discrete logarithms on a quantum computer. It is why Exhibit 6 says neither Curve448 nor Curve25519 alone provides post-quantum protection, whatever its classical target."
+  },
+  {
+    "label": "Curve status · Dec 2026",
+    "citation": "Crypto Lab. Curve status · Dec 2026: shared dated notice and source links. Reviewed 12 December 2026.",
+    "doi": null,
+    "catalogId": null,
+    "checkedUtc": "2026-12-12",
+    "officialSource": "https://github.com/systemslibrarian/crypto-lab/blob/main/docs/curve-status-2026-12.md",
+    "linkLabel": "Dated notice and sources",
+    "noDoiReason": "A dated policy and advisory notice kept in the Crypto Lab repository; it has no DOI.",
+    "note": "The permanent home of the dismissible curve status notice on this page, with its dated official, reported and not-named entries and their sources."
+  },
+  {
+    "label": "Chrome's December announcement",
+    "citation": "Google Chrome. December 2026 announcement on the Google blog, 3 December 2026, clarified 11 December 2026.",
+    "doi": null,
+    "catalogId": null,
+    "checkedUtc": "2026-12-12",
+    "officialSource": "https://blog.google/security/keeping-https-connections-safe-in-chrome/",
+    "linkLabel": "Chrome announcement",
+    "noDoiReason": "A browser vendor's policy announcement published on its own blog; it has no DOI.",
+    "note": "CA-key scope and hybrid key agreement recommendation."
+  }
+]
