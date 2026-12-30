@@ -8,8 +8,9 @@
  *
  * Curve: y^2 = x^3 + a·x + b  (mod p), a short-Weierstrass form chosen because
  * its point-addition geometry (chord-and-tangent) is the textbook picture.
- * Parameters below give a curve of order 28 with a generator of large order, so
- * incrementing the scalar visibly walks around the whole point set.
+ * Parameters below give a curve with 29 points (28 affine points and O). 29 is
+ * prime, so every affine point generates the group and incrementing the scalar
+ * visibly walks around the whole point set.
  */
 
 export interface ToyPoint {
@@ -97,7 +98,7 @@ export function makeToyCurve(): ToyCurve {
       if (mod(y * y, p) === rhs) points.push({ x, y, inf: false });
     }
   }
-  // G = (1, 3): check 1³ + 1·1 + 4 = 6, and 3² = 9 ≡ 9; pick a real point.
+  // G = (1, 11): 1³ + 1·1 + 4 = 6, and 11² = 121 ≡ 6 (mod 23).
   const G = points.find((pt) => pt.x === 1) ?? points[0];
 
   const c: ToyCurve = { p, a, b, G, points, order: 0 };

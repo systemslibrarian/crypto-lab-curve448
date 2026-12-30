@@ -266,6 +266,15 @@ test('the clamping bit-grid matches the scalar actually in use', async ({ page }
   await expect(page.locator('#alice-priv')).toHaveText(/^█+$/);
 });
 
+test('a copy button returns to its own label, also after two quick clicks', async ({ page }) => {
+  await page.goto('./');
+  const button = page.locator('#copy-ed-pub');
+  await button.click();
+  await expect(button).toHaveText(/^(copied ✓|copy failed)$/);
+  await button.click();
+  await expect(button).toHaveText('copy', { timeout: 5_000 });
+});
+
 test('the toy curve has as many points as the copy claims, all distinct', async ({ page }) => {
   await page.goto('.');
 

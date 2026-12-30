@@ -410,19 +410,22 @@ if (primeValueEl) {
 function wireCopy(buttonId: string, getValue: () => string): void {
   const btn = document.querySelector<HTMLButtonElement>(`#${buttonId}`);
   if (!btn) return;
+  const label = btn.textContent;
+  let timer: number | undefined;
   btn.addEventListener('click', async () => {
     const value = getValue();
     if (!value) return;
     try {
       await navigator.clipboard.writeText(value);
-      const original = btn.textContent;
       btn.textContent = 'copied ✓';
-      window.setTimeout(() => {
-        btn.textContent = original;
-      }, 1200);
     } catch {
       btn.textContent = 'copy failed';
     }
+    // Always restore the first label, also after a second click on "copied ✓".
+    window.clearTimeout(timer);
+    timer = window.setTimeout(() => {
+      btn.textContent = label;
+    }, 1200);
   });
 }
 
