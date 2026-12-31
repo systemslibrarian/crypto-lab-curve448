@@ -116,7 +116,7 @@ app.innerHTML = `
         </div>
         <p class="security-scale-anchor">Dividing the two nominal work factors gives 2<sup>96</sup> (≈ 8 × 10<sup>28</sup>). This ratio follows from the rounded tier labels. Actual cost depends on the algorithm, hardware and how work is counted.</p>
       </div>
-      <p><strong>OFFICIAL ACTION:</strong> NSA's December inventory covers X448 as ECDH outside the P-384/P-521 exceptions, and separately covers Ed448 as EdDSA. Chrome's announced CA-key restriction concerns P-256, not X448 or Ed448. <strong>NOT NAMED:</strong> X448 and Ed448 are not named in the EF BN254 warning or the AI labs' joint statement. That absence is not a security guarantee. See the <a href="https://github.com/systemslibrarian/crypto-lab/blob/main/docs/curve-status-2026-12.md">dated sources and scope</a>.</p>
+      <p><strong>OFFICIAL ACTION:</strong> NSA's December inventory covers X448 as ECDH outside the P-384/P-521 exceptions, and separately covers Ed448 as EdDSA. On 30 December 2026, U.S. agencies asked for a quick move from prime-field curves other than P-384 and P-521, which as worded includes Curve448. NIST lists Ed448 as acceptable through 2028, deprecated from 2029 and disallowed from 2033 for signing; it does not list X448 by name. Chrome's announced CA-key restriction concerns P-256, not X448 or Ed448. <strong>NOT NAMED:</strong> X448 and Ed448 are not named in the EF BN254 warning or the AI labs' joint statement. That absence is not a security guarantee. See the <a href="https://github.com/systemslibrarian/crypto-lab/blob/main/docs/curve-status-2026-12.md">dated sources and scope</a>.</p>
       <div class="grid two">
         <article class="card">
           <h3>Security Margin</h3>
